@@ -41,3 +41,16 @@ public class CalculatorTest {
     }
 
 }
+//assertEquals() - проверяет равенство
+//assertNotEquals() -проверяет неравенство
+//assertTrue() - проверяет, что условие истинно
+//assertFalse() - проверяет, что условие ложно
+//assertNUll(object) - проверяет, что объект равен null
+//assertNotNull(object) - проверяет, что объект не равен null
+//assertSame() - проверяет ссылки на один объект
+//assertNotSame() - проверяет ссылки на разные объект
+//assertArrayEquals() - сравнивает содержимое массива
+//assertWhrows() - проверяет возникновение исключения
+//assertTimeout() - проверяет время выполнения
+//assertAll() - выполняют группу проверок
+//fail() - принудительно останавливает тест
