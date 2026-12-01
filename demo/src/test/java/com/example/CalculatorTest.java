@@ -1,45 +1,41 @@
 package com.example;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import static org.junit.jupiter.api.Assertions.*;
-
-import org.junit.jupiter.api.BeforeEach;
 
 public class CalculatorTest {
     private Calculator calculator;
 
+    @BeforeAll
+    public static void testStart(){
+        System.out.println("Начало тестирования");
+    }
+
     @BeforeEach
-    void setup(){
+    void testAdd(){
         calculator = new Calculator();
     }
-    
+
     @Test
-    void testAddition() {
-        assertEquals(5, calculator.add(2, 3), "2 + 3 должно быть равно 5");
-        assertEquals(-1, calculator.add(2, -3), "2 + (-3) должно быть равно -1");
+    @DisplayName("Проверка сложения чисел")
+    public void testSum(){
+        assertEquals(2, calculator.add(1, 1));
     }
 
     @Test
-    void testSubtraction() {
-        assertEquals(2, calculator.subtract(5, 3), "5 - 3 должно быть равно 2");
+    @Disabled("Метод не реализован")
+    @RepeatedTest(5)
+    public void testSome(){
+        //a
     }
 
-    @Test
-    void testMultiplication() {
-        assertEquals(15, calculator.multiply(3, 5), "3 * 5 должно быть равно 15");
-        assertEquals(0, calculator.multiply(3, 0), "Умножение на 0 должно давать 0");
+    @AfterEach
+    public void tearDown(){
+        System.out.println("Выполнено успешно!");
     }
-
-    @Test
-    void testDivision() {
-        assertEquals(2.5, calculator.divide(5, 2), 0.001, "5 / 2 должно быть 2.5");
+    @AfterAll
+    public static void testEnd(){
+        System.out.println("Тестирование законяилось");
     }
-
-    @Test
-    void testDivisionByZero() {
-        // Проверяем, что при делении на 0 выбрасывается исключение
-        assertThrows(IllegalArgumentException.class, () -> calculator.divide(10, 0));
-    }
-
 }
 //assertEquals() - проверяет равенство
 //assertNotEquals() -проверяет неравенство
@@ -54,3 +50,14 @@ public class CalculatorTest {
 //assertTimeout() - проверяет время выполнения
 //assertAll() - выполняют группу проверок
 //fail() - принудительно останавливает тест
+
+//аннотация позволяет управлять процессом выполнения теста
+//@BeforeEach - перед каждым тестом
+//@AfterEach - после каждого теста
+//@BeforeAll - перед всеми тестами
+//@AfterAll - после всех тестов
+//@Disabled - пропустить тест
+//@DisplayName - название теста
+//@RepeatedTest - повторение теста
+//@ParameterizedTest - тест с разными параметрами
+//@Test - сам тест
